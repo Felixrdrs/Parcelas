@@ -1,71 +1,115 @@
 package com.daw.parcelas.controller;
 
-
 import com.daw.parcelas.model.Calidad;
 import com.daw.parcelas.model.Produccion;
-import com.daw.parcelas.service.ParcelaService;
+import com.daw.parcelas.model.Producto;
 import com.daw.parcelas.service.ProduccionService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 @RequestMapping("/producciones")
 public class ProduccionController {
 
     private final ProduccionService produccionService;
-    private final ParcelaService parcelaService;
 
-    public ProduccionController(ProduccionService produccionService,
-                                ParcelaService parcelaService) {
+    public ProduccionController(ProduccionService produccionService) {
         this.produccionService = produccionService;
-        this.parcelaService = parcelaService;
+    }
+
+    @ModelAttribute("productos")
+    public Producto[] productos() {
+        return Producto.values();
+    }
+
+    @ModelAttribute("calidades")
+    public Calidad[] calidades() {
+        return Calidad.values();
     }
 
     @GetMapping
-    public String getAllProducciones(Model model) {
-        model.addAttribute("producciones", produccionService.getAllProducciones());
+    public String listar(@RequestParam(required = false) Producto producto,
+                         @RequestParam(required = false) Calidad calidad,
+                         Model model) {
+        List<Produccion> partidas = produccionService.buscarTodas(producto, calidad);
+        double totalKg = partidas.stream()
+                .mapToDouble(p -> p.getCantidadKg() != null ? p.getCantidadKg() : 0.0)
+                .sum();
+
+        model.addAttribute("partidas", partidas);
+        model.addAttribute("totalPartidas", partidas.size());
+        model.addAttribute("totalKg", totalKg);
+        model.addAttribute("productoSeleccionado", producto);
+        model.addAttribute("calidadSeleccionada", calidad);
         return "producciones/lista";
     }
 
-    @GetMapping("/{id}")
-    public String getProduccionById(@PathVariable Long id, Model model) {
-        model.addAttribute("produccion", produccionService.getProduccionById(id));
-        return "producciones/detalle";
-    }
-
-    @GetMapping("/new")
-    public String newProduccion(Model model) {
-        model.addAttribute("produccion", new Produccion());
-        model.addAttribute("calidades", Calidad.values());
-        model.addAttribute("parcelas", parcelaService.getAllParcels());
+    @GetMapping("/nueva")
+    public String mostrarFormularioAlta(Model model) {
+        Produccion produccion = new Produccion();
+        produccion.setFechaRecoleccion(LocalDate.now());
+        model.addAttribute("produccion", produccion);
+        model.addAttribute("modoEdicion", false);
         return "producciones/formulario";
     }
 
-    @PostMapping
-    public String saveProduccion(@Valid Produccion produccion,
-                                 BindingResult errors,
-                                 @RequestParam("parcelaId") Long parcelaId,
-                                 Model model) {
-        if (errors.hasErrors() || parcelaId == null) {
-            model.addAttribute("calidades", Calidad.values());
-            model.addAttribute("parcelas", parcelaService.getAllParcels());
+    @PostMapping("/guardar")
+    public String guardar(@Valid @ModelAttribute("produccion") Produccion produccion,
+                          BindingResult bindingResult,
+                          Model model,
+                          RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("modoEdicion", produccion.getId() != null);
             return "producciones/formulario";
         }
-
-        //Mete la clave ajena de parcela en la producción antes de guardarla
-        produccion.setParcela(parcelaService.getParcelById(parcelaId));
-
-        //Guarda la producción en la base de datos
-        produccionService.saveProduccion(produccion);
+        produccionService.guardar(produccion);
+        redirectAttributes.addFlashAttribute("mensaje", "Partida de producción guardada correctamente.");
         return "redirect:/producciones";
     }
 
-    @PostMapping("/delete/{id}")
-    public String deleteProduccion(@PathVariable Long id) {
-        produccionService.deleteProduccionById(id);
+    @GetMapping("/{id}")
+    public String verFicha(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
+        return produccionService.buscarPorId(id)
+                .map(produccion -> {
+                    model.addAttribute("produccion", produccion);
+                    return "producciones/detalle";
+                })
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute("mensaje", "La partida solicitada no existe.");
+                    return "redirect:/producciones";
+                });
+    }
+
+    @GetMapping("/{id}/editar")
+    public String mostrarFormularioEdicion(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
+        return produccionService.buscarPorId(id)
+                .map(produccion -> {
+                    model.addAttribute("produccion", produccion);
+                    model.addAttribute("modoEdicion", true);
+                    return "producciones/formulario";
+                })
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute("mensaje", "La partida solicitada no existe.");
+                    return "redirect:/producciones";
+                });
+    }
+
+    @PostMapping("/{id}/eliminar")
+    public String eliminar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        produccionService.eliminar(id);
+        redirectAttributes.addFlashAttribute("mensaje", "Partida eliminada correctamente.");
         return "redirect:/producciones";
     }
 }

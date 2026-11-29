@@ -1,6 +1,5 @@
 package com.daw.parcelas.excepcion;
 
-
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -17,27 +16,24 @@ public class GlobalExceptionHandler {
         model.addAttribute("titulo", "Recurso no encontrado");
         model.addAttribute("mensaje", ex.getMessage());
         model.addAttribute("codigo", 404);
-        return "error/pagina-error";   // templates/error/pagina-error.html
+        return "error/404";
     }
 
-    // 404 de rutas inexistentes (Spring Boot 3.2+)
     @ExceptionHandler(NoResourceFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNoResource(Model model) {
         model.addAttribute("titulo", "Página no encontrada");
         model.addAttribute("mensaje", "La URL solicitada no existe.");
         model.addAttribute("codigo", 404);
-        return "error/pagina-error";
+        return "error/404";
     }
 
-    // Red de seguridad para cualquier otra cosa
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleGeneral(Exception ex, Model model) {
         model.addAttribute("titulo", "Error interno");
         model.addAttribute("mensaje", "Ha ocurrido un error inesperado.");
         model.addAttribute("codigo", 500);
-        return "error/pagina-error";
+        return "error/5xx";
     }
-
 }
