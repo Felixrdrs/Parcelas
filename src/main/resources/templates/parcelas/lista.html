@@ -143,14 +143,13 @@
             </tr>
             </tbody>
 
-            <tfoot class="table-light fw-semibold"
-                   th:with="total=${#aggregates.sum(parcelas.![superficie])}">
+            <tfoot class="table-light fw-semibold">
             <tr>
                 <td colspan="3">
                     Total mostradas:
                     <span th:text="${#lists.size(parcelas)}">0</span>
                 </td>
-                <td th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')} + ' ha'">
+                <td th:text="${#numbers.formatDecimal(superficieTotal, 1, 'POINT', 2, 'COMMA')} + ' ha'">
                     0,00 ha
                 </td>
                 <td colspan="2"></td>

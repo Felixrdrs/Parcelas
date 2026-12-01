@@ -35,15 +35,18 @@ public class Sensor {
     @Column(name = "tipo_sensor", nullable = false)
     private TipoSensor tipo;
 
-    @Column(name = "unidad_medida")
+    @Column(nullable = false)
+    @NotBlank(message = "La unidad de medida es obligatoria")
     private String unidadMedida;
 
     private String estado;
 
-    @Column(nullable = true)
+    @Column(nullable = false)
+    @NotNull(message = "La latitud es obligatoria")
     private Double latitud;
 
-    @Column(nullable = true)
+    @Column(nullable = false)
+    @NotNull(message = "La longitud es obligatoria")
     private Double longitud;
 
     @CreationTimestamp
