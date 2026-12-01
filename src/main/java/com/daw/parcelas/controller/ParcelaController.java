@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.math.BigDecimal;
+
 @Controller
 @RequestMapping("/parcelas")
 public class ParcelaController {
@@ -41,6 +43,7 @@ public class ParcelaController {
 
         model.addAttribute("q", q);
         model.addAttribute("cultivoSel", cultivo);
+        model.addAttribute("superficieTotal", parcelaService.superficieTotal());
 
         return "parcelas/lista";
     }
@@ -134,6 +137,12 @@ public class ParcelaController {
 
         return "redirect:/parcelas";
     }
+
+
+
+
+
+
 }
 
 
