@@ -23,3 +23,12 @@
 .sidebar .nav-link:hover {
     color: var(--agro-verde);
 }
+
+[data-bs-theme="dark"] .sidebar .nav-link:not(.active) {
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .sidebar .nav-link:not(.active):hover {
+    color: #81c784;
+}
+
