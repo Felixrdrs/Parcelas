@@ -142,9 +142,15 @@
                             <i class="bi bi-pencil"></i>
                         </a>
 
-                        <th:block th:with="urlEliminar=@{/sensors/{id}/eliminar(id=${s.id})}">
-                            <div th:replace="~{fragmentos/comunes :: botonEliminar(${urlEliminar}, ${s.name})}"></div>
-                        </th:block>
+                        <form th:action="@{/sensors/{id}/eliminar(id=*{s.id})}"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('¿Seguro que deseas eliminar esta parcela?');">
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
                     </div>
                 </td>
             </tr>

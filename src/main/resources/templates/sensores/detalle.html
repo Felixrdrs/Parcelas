@@ -135,13 +135,15 @@
                 <i class="bi bi-pencil"></i>Editar
             </a>
 
-            <button type="button"
-                    class="btn btn-outline-danger px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#modalEliminar"
-                    th:attr="data-url=@{/sensors/{id}/eliminar(id=*{id})},data-nombre=*{name}">
-                <i class="bi bi-trash"></i>Eliminar
-            </button>
+            <form th:action="@{/sensors/{id}/eliminar(id=*{id})}"
+                  method="post"
+                  class="d-inline"
+                  onsubmit="return confirm('¿Seguro que deseas eliminar esta parcela?');">
+                <button type="submit"
+                        class="btn btn-outline-danger px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-trash"></i>Eliminar
+                </button>
+            </form>
         </div>
     </div>
 </section>
