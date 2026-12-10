@@ -70,4 +70,9 @@ public class ProduccionServiceImpl implements ProduccionService {
     public void eliminar(Long id) {
         produccionRepository.deleteById(id);
     }
+
+    @Override
+    public List<Produccion> buscarPorParcela(Long parcelaId) {
+        return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
+    }
 }

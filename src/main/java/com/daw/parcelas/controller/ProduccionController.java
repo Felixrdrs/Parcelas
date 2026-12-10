@@ -1,8 +1,10 @@
 package com.daw.parcelas.controller;
 
 import com.daw.parcelas.model.Calidad;
+import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Produccion;
 import com.daw.parcelas.model.Producto;
+import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.ProduccionService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -24,9 +26,11 @@ import java.util.List;
 public class ProduccionController {
 
     private final ProduccionService produccionService;
+    private final ParcelaService parcelaService;
 
-    public ProduccionController(ProduccionService produccionService) {
+    public ProduccionController(ProduccionService produccionService, ParcelaService parcelaService) {
         this.produccionService = produccionService;
+        this.parcelaService = parcelaService;
     }
 
     @ModelAttribute("productos")
@@ -57,9 +61,14 @@ public class ProduccionController {
     }
 
     @GetMapping("/nueva")
-    public String mostrarFormularioAlta(Model model) {
+    public String mostrarFormularioAlta(
+            @RequestParam(required = false) Long parcela,
+            Model model) {
         Produccion produccion = new Produccion();
         produccion.setFechaRecoleccion(LocalDate.now());
+        if (parcela != null) {
+            produccion.setParcela(parcelaService.getParcelById(parcela));
+        }
         model.addAttribute("produccion", produccion);
         model.addAttribute("modoEdicion", false);
         return "producciones/formulario";
@@ -111,5 +120,10 @@ public class ProduccionController {
         produccionService.eliminar(id);
         redirectAttributes.addFlashAttribute("mensaje", "Partida eliminada correctamente.");
         return "redirect:/producciones";
+    }
+
+    @ModelAttribute("parcelas")
+    public List<Parcela> parcelas() {
+        return parcelaService.getAllParcels(); // ajusta al nombre exacto de tu ParcelaService
     }
 }

@@ -3,6 +3,8 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.service.ParcelaService;
+import com.daw.parcelas.service.ProduccionService;
+import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,16 +17,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.math.BigDecimal;
 
 @Controller
 @RequestMapping("/parcelas")
 public class ParcelaController {
 
     private final ParcelaService parcelaService;
+    private final SensorService sensorService;
+    private final ProduccionService produccionService;
 
-    public ParcelaController(ParcelaService parcelaService) {
+
+    public ParcelaController(ParcelaService parcelaService, SensorService sensorService, ProduccionService produccionService) {
         this.parcelaService = parcelaService;
+        this.sensorService = sensorService;
+        this.produccionService = produccionService;
     }
 
     @ModelAttribute("tipos")
@@ -59,9 +65,11 @@ public class ParcelaController {
             @PathVariable Long id,
             Model model) {
 
-        model.addAttribute(
-                "parcela",
-                parcelaService.getParcelById(id));
+        Parcela parcela = parcelaService.getParcelById(id);
+
+        model.addAttribute("parcela", parcela);
+        model.addAttribute("sensores", sensorService.buscarPorParcela(id));
+        model.addAttribute("producciones", produccionService.buscarPorParcela(id));
 
         return "parcelas/detalle";
     }
@@ -137,6 +145,7 @@ public class ParcelaController {
 
         return "redirect:/parcelas";
     }
+
 
 
 
