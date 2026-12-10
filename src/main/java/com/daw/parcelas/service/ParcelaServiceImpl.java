@@ -1,15 +1,16 @@
 package com.daw.parcelas.service;
 
-
 import com.daw.parcelas.excepcion.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ParcelaServiceImpl implements ParcelaService {
 
     private final ParcelaRepository parcelaRepository;
@@ -20,7 +21,7 @@ public class ParcelaServiceImpl implements ParcelaService {
 
     @Override
     public List<Parcela> getAllParcels() {
-        return parcelaRepository.findAll();
+        return parcelaRepository.findAllByOrderByNombreAsc();
     }
 
     @Override
@@ -62,6 +63,7 @@ public class ParcelaServiceImpl implements ParcelaService {
                         new RecursoNoEncontradoException(
                                 "Parcela con id " + id + " no encontrada"));
     }
+
     @Override
     public List<Parcela> buscar(String texto, TipoCultivo cultivo) {
         String filtro = texto == null
@@ -88,11 +90,13 @@ public class ParcelaServiceImpl implements ParcelaService {
     }
 
     @Override
+    @Transactional
     public Parcela guardar(Parcela parcela) {
         return parcelaRepository.save(parcela);
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         Parcela existente = getParcelById(id);
         parcelaRepository.delete(existente);

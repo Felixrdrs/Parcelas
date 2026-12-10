@@ -1,8 +1,5 @@
 package com.daw.parcelas.service;
 
-
-
-
 import com.daw.parcelas.excepcion.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
@@ -10,10 +7,12 @@ import com.daw.parcelas.repository.SensorRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class SensorServiceImpl implements SensorService {
 
     private static final Logger logger = LoggerFactory.getLogger(SensorServiceImpl.class);
@@ -55,11 +54,13 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
+    @Transactional
     public Sensor guardar(Sensor sensor) {
         return sensorRepository.save(sensor);
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         Sensor sensor = getSensorById(id);
         sensorRepository.delete(sensor);

@@ -25,9 +25,11 @@ public class Sensor {
     private Long id;
 
     @NotBlank(message = "El nombre no puede estar vacío")
+    @Column(nullable = false)
     private String name;
 
     @NotBlank(message = "El modelo no puede estar vacío")
+    @Column(nullable = false)
     private String model;
 
     @NotNull(message = "El tipo de sensor es obligatorio")
@@ -48,6 +50,11 @@ public class Sensor {
     @Column(nullable = false)
     @NotNull(message = "La longitud es obligatoria")
     private Double longitud;
+
+    @NotNull(message = "{sensor.parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
 
     @CreationTimestamp
     private LocalDateTime creadoEn;
