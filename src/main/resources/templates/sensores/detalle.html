@@ -53,6 +53,47 @@
                     </div>
 
                     <dt class="col-sm-4 text-muted fw-semibold">
+                        Código
+                    </dt>
+                    <dd class="col-sm-8 text-dark fw-medium mb-0"
+                        th:text="*{codigo != null && !#strings.isEmpty(codigo)} ? *{codigo} : '-'">
+                        -
+                    </dd>
+
+                    <div class="col-12">
+                        <hr class="text-muted opacity-10 my-1">
+                    </div>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">
+                        Parcela
+                    </dt>
+                    <dd class="col-sm-8 text-dark fw-medium mb-0">
+                        <a th:if="*{parcela != null}"
+                           th:href="@{/parcelas/{id}(id=*{parcela.id})}"
+                           th:text="*{parcela.nombre}"
+                           class="text-decoration-none">
+                            Parcela
+                        </a>
+                        <span th:if="*{parcela == null}">-</span>
+                    </dd>
+
+                    <div class="col-12">
+                        <hr class="text-muted opacity-10 my-1">
+                    </div>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">
+                        Fecha de instalación
+                    </dt>
+                    <dd class="col-sm-8 text-dark fw-medium mb-0"
+                        th:text="*{fechaInstalacion != null} ? ${#temporals.format(fechaInstalacion, 'dd/MM/yyyy')} : '-'">
+                        -
+                    </dd>
+
+                    <div class="col-12">
+                        <hr class="text-muted opacity-10 my-1">
+                    </div>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">
                         Modelo
                     </dt>
                     <dd class="col-sm-8 text-dark fw-medium mb-0"
@@ -120,6 +161,32 @@
                         th:text="(*{latitud != null} ? *{latitud} : '-') + ' / ' + (*{longitud != null} ? *{longitud} : '-')">
                         - / -
                     </dd>
+
+                    <div class="col-12">
+                        <hr class="text-muted opacity-10 my-1">
+                    </div>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">
+                        Número de lecturas
+                    </dt>
+                    <dd class="col-sm-8 text-dark fw-medium mb-0"
+                        th:text="${totalLecturas != null} ? ${totalLecturas} : 0">
+                        0
+                    </dd>
+
+                    <div class="col-12">
+                        <hr class="text-muted opacity-10 my-1">
+                    </div>
+
+                    <dt class="col-sm-4 text-muted fw-semibold">
+                        Última lectura
+                    </dt>
+                    <dd class="col-sm-8 text-dark fw-medium mb-0">
+                        <span th:if="${ultimaLectura != null}"
+                              th:text="${ultimaLectura.valor} + ' ' + (*{unidadMedida} ?: '') + (${ultimaLectura.fecha != null} ? ' (' + ${#temporals.format(ultimaLectura.fecha, 'dd/MM/yyyy HH:mm')} + ')' : '')">
+                        </span>
+                        <span th:if="${ultimaLectura == null}">-</span>
+                    </dd>
                 </dl>
             </div>
         </div>
@@ -130,6 +197,11 @@
                 <i class="bi bi-arrow-left"></i>Volver
             </a>
 
+            <a th:href="@{/lecturas(sensor=*{id})}"
+               class="btn btn-outline-info px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
+                <i class="bi bi-activity"></i>Ver lecturas
+            </a>
+
             <a th:href="@{/sensors/{id}/editar(id=*{id})}"
                class="btn btn-outline-primary px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
                 <i class="bi bi-pencil"></i>Editar
@@ -138,7 +210,7 @@
             <form th:action="@{/sensors/{id}/eliminar(id=*{id})}"
                   method="post"
                   class="d-inline"
-                  onsubmit="return confirm('¿Seguro que deseas eliminar esta parcela?');">
+                  onsubmit="return confirm('¿Seguro que deseas eliminar este sensor?');">
                 <button type="submit"
                         class="btn btn-outline-danger px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="bi bi-trash"></i>Eliminar

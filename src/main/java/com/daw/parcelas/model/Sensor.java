@@ -10,6 +10,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -61,4 +62,15 @@ public class Sensor {
 
     @UpdateTimestamp
     private LocalDateTime actualizadoEn;
+    @NotBlank(message = "El código es obligatorio")
+    @Column(nullable = false)
+    private String codigo;
+
+    @NotNull(message = "La fecha de instalación es obligatoria")
+    @Column(nullable = false)
+    private LocalDate fechaInstalacion;
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo != null ? codigo.trim().toUpperCase() : null;
+    }
 }

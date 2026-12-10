@@ -111,6 +111,93 @@
                 </button>
             </form>
         </div>
+
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <a th:href="@{/sensors/nuevo(parcela=${parcela.id})}"
+               class="btn btn-success px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
+                <i class="bi bi-cpu"></i>Añadir sensor
+            </a>
+
+            <a th:href="@{/producciones/nueva(parcela=${parcela.id})}"
+               class="btn btn-outline-success px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
+                <i class="bi bi-basket"></i>Registrar producción
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4">
+            <div class="card-body p-0">
+                <h2 class="h5 fw-bold text-dark mb-3">Sensores instalados</h2>
+
+                <div th:if="${#lists.isEmpty(sensores)}" class="alert alert-light border text-muted mb-0">
+                    No hay sensores instalados en esta parcela.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(sensores)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Código</th>
+                            <th>Tipo</th>
+                            <th class="text-end">Lecturas</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="s : ${sensores}">
+                            <td>
+                                <a th:href="@{/sensors/{id}(id=${s.id})}"
+                                   class="fw-semibold text-decoration-none text-success"
+                                   th:text="${s.name}">COD</a>
+                            </td>
+                            <td th:text="${s.tipo != null ? s.tipo.etiqueta : '—'}">Tipo</td>
+                            <td class="text-end">
+                                <a th:href="@{/lecturas(sensor=${s.id})}"
+                                   class="btn btn-sm btn-outline-secondary rounded-3">
+                                    Ver lecturas
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4">
+            <div class="card-body p-0">
+                <h2 class="h5 fw-bold text-dark mb-3">Producciones registradas</h2>
+
+                <div th:if="${#lists.isEmpty(producciones)}" class="alert alert-light border text-muted mb-0">
+                    No hay producciones registradas en esta parcela.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(producciones)}" class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Fecha</th>
+                            <th class="text-end">Ficha</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="p : ${producciones}">
+                            <td th:text="${p.producto != null ? p.producto.etiqueta : '—'}">Producto</td>
+                            <td th:text="${p.cantidad}">0</td>
+                            <td th:text="${p.fechaRecoleccion != null ? #temporals.format(p.fechaRecoleccion, 'dd/MM/yyyy') : '—'}">Fecha</td>
+                            <td class="text-end">
+                                <a th:href="@{/producciones/{id}(id=${p.id})}"
+                                   class="btn btn-sm btn-outline-secondary rounded-3">
+                                    Ver
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 </body>

@@ -12,4 +12,5 @@ public interface SensorService {
     List<Sensor> getAllSensorsTemperatura();
     Sensor guardar(Sensor sensor);
     void eliminar(Long id);
+    List<Sensor> buscarPorParcela(Long parcelaId);
 }

@@ -1,8 +1,10 @@
 package com.daw.parcelas.controller;
 
 
+import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -11,14 +13,18 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/sensors")
 public class SensorController {
 
     private final SensorService sensorService;
+    private final ParcelaService parcelaService;
 
-    public SensorController(SensorService sensorService) {
+    public SensorController(SensorService sensorService, ParcelaService parcelaService) {
         this.sensorService = sensorService;
+        this.parcelaService = parcelaService;
     }
 
     @ModelAttribute("tipos")
@@ -26,15 +32,29 @@ public class SensorController {
         return TipoSensor.values();
     }
 
+    @ModelAttribute("parcelas")
+    public List<Parcela> parcelas() {
+        return parcelaService.getAllParcels();
+    }
+
     @GetMapping
     public String listar(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) TipoSensor tipo,
+            @RequestParam(required = false) Long parcela,
             Model model) {
 
-        model.addAttribute("sensors", sensorService.buscar(q, tipo));
+        List<Sensor> sensores = sensorService.buscar(q, tipo);
+        if (parcela != null) {
+            sensores = sensores.stream()
+                    .filter(s -> s.getParcela() != null && parcela.equals(s.getParcela().getId()))
+                    .toList();
+        }
+
+        model.addAttribute("sensors", sensores);
         model.addAttribute("q", q);
         model.addAttribute("tipoSel", tipo);
+        model.addAttribute("parcelaSel", parcela);
         return "sensores/lista";
     }
 
@@ -45,8 +65,15 @@ public class SensorController {
     }
 
     @GetMapping("/nuevo")
-    public String nuevo(Model model) {
-        model.addAttribute("sensor", new Sensor());
+    public String nuevo(
+            @RequestParam(required = false) Long parcela,
+            Model model) {
+
+        Sensor sensor = new Sensor();
+        if (parcela != null) {
+            sensor.setParcela(parcelaService.getParcelById(parcela));
+        }
+        model.addAttribute("sensor", sensor);
         return "sensores/formulario";
     }
 

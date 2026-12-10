@@ -1,8 +1,10 @@
 package com.daw.parcelas.controller;
 
 import com.daw.parcelas.model.Calidad;
+import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Produccion;
 import com.daw.parcelas.model.Producto;
+import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.ProduccionService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -24,9 +26,11 @@ import java.util.List;
 public class ProduccionController {
 
     private final ProduccionService produccionService;
+    private final ParcelaService parcelaService;
 
-    public ProduccionController(ProduccionService produccionService) {
+    public ProduccionController(ProduccionService produccionService, ParcelaService parcelaService) {
         this.produccionService = produccionService;
+        this.parcelaService = parcelaService;
     }
 
     @ModelAttribute("productos")
@@ -42,8 +46,14 @@ public class ProduccionController {
     @GetMapping
     public String listar(@RequestParam(required = false) Producto producto,
                          @RequestParam(required = false) Calidad calidad,
+                         @RequestParam(required = false) Long parcela,
                          Model model) {
         List<Produccion> partidas = produccionService.buscarTodas(producto, calidad);
+        if (parcela != null) {
+            partidas = partidas.stream()
+                    .filter(p -> p.getParcela() != null && parcela.equals(p.getParcela().getId()))
+                    .toList();
+        }
         double totalKg = partidas.stream()
                 .mapToDouble(p -> p.getCantidadKg() != null ? p.getCantidadKg() : 0.0)
                 .sum();
@@ -53,13 +63,19 @@ public class ProduccionController {
         model.addAttribute("totalKg", totalKg);
         model.addAttribute("productoSeleccionado", producto);
         model.addAttribute("calidadSeleccionada", calidad);
+        model.addAttribute("parcelaSeleccionada", parcela);
         return "producciones/lista";
     }
 
     @GetMapping("/nueva")
-    public String mostrarFormularioAlta(Model model) {
+    public String mostrarFormularioAlta(
+            @RequestParam(required = false) Long parcela,
+            Model model) {
         Produccion produccion = new Produccion();
         produccion.setFechaRecoleccion(LocalDate.now());
+        if (parcela != null) {
+            produccion.setParcela(parcelaService.getParcelById(parcela));
+        }
         model.addAttribute("produccion", produccion);
         model.addAttribute("modoEdicion", false);
         return "producciones/formulario";
@@ -111,5 +127,10 @@ public class ProduccionController {
         produccionService.eliminar(id);
         redirectAttributes.addFlashAttribute("mensaje", "Partida eliminada correctamente.");
         return "redirect:/producciones";
+    }
+
+    @ModelAttribute("parcelas")
+    public List<Parcela> parcelas() {
+        return parcelaService.getAllParcels(); // ajusta al nombre exacto de tu ParcelaService
     }
 }
