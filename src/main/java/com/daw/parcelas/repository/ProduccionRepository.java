@@ -11,4 +11,7 @@ import java.util.List;
 
 public interface ProduccionRepository extends JpaRepository<Produccion, Long> {
 
+    long countByParcelaId(Long parcelaId);
+    List<Produccion> findTop5ByOrderByFechaRecoleccionDesc();
+
 }
