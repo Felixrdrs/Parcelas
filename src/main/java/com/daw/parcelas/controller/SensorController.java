@@ -89,6 +89,10 @@ public class SensorController {
             BindingResult errores,
             RedirectAttributes flash) {
 
+        if (sensorService.codigoEnUso(sensor.getCodigo(), null)) {
+            errores.rejectValue("codigo", "sensor.codigo.duplicado", "Ya existe un sensor con ese código");
+        }
+
         if (errores.hasErrors()) {
             return "sensores/formulario";
         }
@@ -107,6 +111,10 @@ public class SensorController {
 
         sensor.setId(id);
 
+        if (sensorService.codigoEnUso(sensor.getCodigo(), id)) {
+            errores.rejectValue("codigo", "sensor.codigo.duplicado", "Ya existe un sensor con ese código");
+        }
+
         if (errores.hasErrors()) {
             return "sensores/formulario";
         }
@@ -119,8 +127,10 @@ public class SensorController {
     @PostMapping("/{id}/eliminar")
     public String eliminar(@PathVariable Long id, RedirectAttributes flash) {
         Sensor sensor = sensorService.getSensorById(id);
-        sensorService.eliminar(id);
-        flash.addFlashAttribute("mensaje", "Sensor «" + sensor.getName() + "» eliminado correctamente");
+        int borradas = sensorService.eliminar(id);
+        flash.addFlashAttribute(
+                "mensaje",
+                "Sensor «" + sensor.getName() + "» eliminado junto con " + borradas + " lectura(s)");
         return "redirect:/sensors";
     }
 }

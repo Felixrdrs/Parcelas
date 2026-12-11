@@ -11,6 +11,13 @@
     <div class="container-fluid px-0" style="max-width: 700px;">
         <div class="d-flex align-items-center justify-content-between mb-4">
             <div>
+
+                <div th:if="${mensajeError}"
+                     class="alert alert-danger rounded-3 shadow-sm mb-4"
+                     th:text="${mensajeError}">
+                    Error al eliminar la parcela
+                </div>
+
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-1 small text-muted">
                         <li class="breadcrumb-item">
@@ -106,7 +113,8 @@
                   class="d-inline"
                   onsubmit="return confirm('¿Seguro que deseas eliminar esta parcela?');">
                 <button type="submit"
-                        class="btn btn-outline-danger px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2">
+                        class="btn btn-outline-danger px-4 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-2"
+                        th:disabled="${!#lists.isEmpty(sensores) or !#lists.isEmpty(producciones)}">
                     <i class="bi bi-trash"></i>Eliminar
                 </button>
             </form>

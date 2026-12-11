@@ -21,4 +21,7 @@ public interface SensorRepository extends JpaRepository<Sensor, Long> {
 
     Optional<Sensor> findByNameIgnoreCase(String name);
 
+    boolean existsByCodigoAndIdNot(String codigo, Long id);
+
+
 }
