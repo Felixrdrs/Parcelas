@@ -63,7 +63,7 @@ public class Sensor {
     @UpdateTimestamp
     private LocalDateTime actualizadoEn;
     @NotBlank(message = "El código es obligatorio")
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String codigo;
 
     @NotNull(message = "La fecha de instalación es obligatoria")

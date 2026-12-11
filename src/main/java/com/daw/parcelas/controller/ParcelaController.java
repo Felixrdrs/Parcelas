@@ -136,14 +136,17 @@ public class ParcelaController {
 
         Parcela parcela = parcelaService.getParcelById(id);
 
-        parcelaService.eliminar(id);
-
-        flash.addFlashAttribute(
-                "mensaje",
-                "Parcela «" + parcela.getNombre()
-                        + "» eliminada correctamente");
-
-        return "redirect:/parcelas";
+        try {
+            parcelaService.eliminar(id);
+            flash.addFlashAttribute(
+                    "mensaje",
+                    "Parcela «" + parcela.getNombre()
+                            + "» eliminada correctamente");
+            return "redirect:/parcelas";
+        } catch (IllegalStateException ex) {
+            flash.addFlashAttribute("mensajeError", ex.getMessage());
+            return "redirect:/parcelas/" + id;
+        }
     }
 
 

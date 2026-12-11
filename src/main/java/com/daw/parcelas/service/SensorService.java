@@ -11,6 +11,7 @@ public interface SensorService {
     Sensor getSensorById(Long id);
     List<Sensor> getAllSensorsTemperatura();
     Sensor guardar(Sensor sensor);
-    void eliminar(Long id);
+    int eliminar(Long id);
     List<Sensor> buscarPorParcela(Long parcelaId);
+    boolean codigoEnUso(String codigo, Long id);
 }
