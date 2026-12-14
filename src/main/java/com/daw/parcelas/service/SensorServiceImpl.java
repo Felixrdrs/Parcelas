@@ -28,14 +28,14 @@ public class SensorServiceImpl implements SensorService {
 
     @Override
     public List<Sensor> getAllSensors() {
-        return sensorRepository.findAll();
+        return sensorRepository.findAllConParcela();
     }
 
     @Override
     public List<Sensor> buscar(String q, TipoSensor tipo) {
         String filtro = (q == null) ? "" : q.trim().toLowerCase();
 
-        return sensorRepository.findAll().stream()
+        return sensorRepository.findAllConParcela().stream()
                 .filter(s -> filtro.isEmpty()
                         || (s.getName() != null && s.getName().toLowerCase().contains(filtro))
                         || (s.getModel() != null && s.getModel().toLowerCase().contains(filtro)))
