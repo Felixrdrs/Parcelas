@@ -27,7 +27,7 @@
                         <option value="">Todos</option>
                         <option th:each="s : ${sensores}"
                                 th:value="${s.id}"
-                                th:text="${s.codigo + ' ' + (s.tipo?.etiqueta ?: '') + (s.parcela != null ? ' ' + s.parcela.nombre : '')}"
+                                th:text="${s.codigo + ' · ' + (s.tipo?.etiqueta ?: '') + (s.parcela != null ? ' · ' + s.parcela.nombre : '')}"
                                 th:selected="${s.id == sensorSel}">
                         </option>
                     </select>
@@ -55,14 +55,14 @@
         </div>
     </form>
 
-    <div th:if="${errorFechas == null and (lecturas == null or !lecturas.hasContent())}"
+    <div th:if="${errorFechas == null and (pagina == null or !pagina.hasContent())}"
          class="alert alert-info d-flex align-items-center gap-2"
          role="alert">
         <i class="bi bi-info-circle-fill"></i>
         <span>No se han encontrado lecturas con los criterios indicados.</span>
     </div>
 
-    <div th:if="${errorFechas == null and lecturas != null and lecturas.hasContent()}"
+    <div th:if="${errorFechas == null and pagina != null and pagina.hasContent()}"
          class="table-responsive">
         <table class="table table-striped table-hover align-middle">
             <thead class="table-dark">
@@ -74,8 +74,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="l, stat : ${lecturas.content}">
-                <td th:text="${lecturas.number * lecturas.size + stat.count}">1</td>
+            <tr th:each="l, stat : ${pagina.content}">
+                <td th:text="${pagina.number * pagina.size + stat.count}">1</td>
                 <td th:text="${l.fechaHora != null} ? ${#temporals.format(l.fechaHora, 'dd/MM/yyyy HH:mm')} : '-'">-</td>
                 <td>
                     <a th:if="${l.sensor != null}"
@@ -98,23 +98,23 @@
             <tr>
                 <td colspan="4">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <span th:with="inicio=${lecturas.number * lecturas.size + 1},
-                                        fin=${lecturas.number * lecturas.size + lecturas.numberOfElements}">
+                        <span th:with="inicio=${pagina.number * pagina.size + 1},
+                                        fin=${pagina.number * pagina.size + pagina.numberOfElements}">
                             Mostrando <span th:text="${inicio}">1</span>-<span th:text="${fin}">20</span>
-                            de <span th:text="${lecturas.totalElements}">0</span> lecturas
+                            de <span th:text="${pagina.totalElements}">0</span> lecturas
                         </span>
 
-                        <nav th:if="${lecturas.totalPages > 1}"
-                             th:with="actual=${lecturas.number},
-                                      total=${lecturas.totalPages},
+                        <nav th:if="${pagina.totalPages > 1}"
+                             th:with="actual=${pagina.number},
+                                      total=${pagina.totalPages},
                                       ini=${actual - 2 > 0 ? actual - 2 : 0},
                                       fin=${actual + 2 < total - 1 ? actual + 2 : total - 1}">
                             <ul class="pagination pagination-sm mb-0">
-                                <li class="page-item" th:classappend="${lecturas.first} ? 'disabled'">
+                                <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
                                     <a class="page-link"
                                        th:href="@{/lecturas(sensor=${sensorSel}, desde=${desde}, hasta=${hasta}, page=0)}">&laquo;</a>
                                 </li>
-                                <li class="page-item" th:classappend="${lecturas.first} ? 'disabled'">
+                                <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
                                     <a class="page-link"
                                        th:href="@{/lecturas(sensor=${sensorSel}, desde=${desde}, hasta=${hasta}, page=${actual - 1})}">Anterior</a>
                                 </li>
@@ -125,11 +125,11 @@
                                        th:href="@{/lecturas(sensor=${sensorSel}, desde=${desde}, hasta=${hasta}, page=${i})}"
                                        th:text="${i + 1}">1</a>
                                 </li>
-                                <li class="page-item" th:classappend="${lecturas.last} ? 'disabled'">
+                                <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
                                     <a class="page-link"
                                        th:href="@{/lecturas(sensor=${sensorSel}, desde=${desde}, hasta=${hasta}, page=${actual + 1})}">Siguiente</a>
                                 </li>
-                                <li class="page-item" th:classappend="${lecturas.last} ? 'disabled'">
+                                <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
                                     <a class="page-link"
                                        th:href="@{/lecturas(sensor=${sensorSel}, desde=${desde}, hasta=${hasta}, page=${total - 1})}">&raquo;</a>
                                 </li>
