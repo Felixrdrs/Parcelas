@@ -2,6 +2,8 @@ package com.daw.parcelas.controller;
 
 import com.daw.parcelas.model.Lectura;
 import com.daw.parcelas.model.Sensor;
+import com.daw.parcelas.repository.LecturaRepository;
+import com.daw.parcelas.service.SensorService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -21,7 +23,13 @@ import java.util.List;
 @RequestMapping("/lecturas")
 public class LecturasController {
 
-    // Inyecta aquí tu LecturaService / LecturaRepository y SensorRepository / SensorService
+    private final LecturaRepository lecturaRepository;
+    private final SensorService sensorService;
+
+    public LecturasController(LecturaRepository lecturaRepository, SensorService sensorService) {
+        this.lecturaRepository = lecturaRepository;
+        this.sensorService = sensorService;
+    }
 
     @GetMapping
     public String listar(
@@ -31,7 +39,7 @@ public class LecturasController {
             @PageableDefault(size = 20, sort = "fechaHora", direction = Sort.Direction.DESC) Pageable pageable,
             Model model) {
 
-        model.addAttribute("sensores", List.of()); // reemplaza por tu lista de sensores ordenada
+        model.addAttribute("sensores", sensorService.getAllSensors());
         model.addAttribute("sensorSel", sensor);
         model.addAttribute("desde", desde);
         model.addAttribute("hasta", hasta);
@@ -45,9 +53,8 @@ public class LecturasController {
         LocalDateTime inicio = (desde == null) ? null : desde.atStartOfDay();
         LocalDateTime fin = (hasta == null) ? null : hasta.plusDays(1).atStartOfDay();
 
-        // Llama a tu consulta paginada:
-        // Page<Lectura> pagina = lecturaRepository.buscar(sensor, inicio, fin, pageable);
-        model.addAttribute("pagina", Page.empty(pageable));
+        Page<Lectura> pagina = lecturaRepository.buscar(sensor, inicio, fin, pageable);
+        model.addAttribute("pagina", pagina);
 
         return "lecturas/lista";
     }
