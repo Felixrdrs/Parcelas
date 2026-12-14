@@ -3,6 +3,7 @@ package com.daw.parcelas.repository;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,4 +25,6 @@ public interface SensorRepository extends JpaRepository<Sensor, Long> {
     boolean existsByCodigoAndIdNot(String codigo, Long id);
 
 
+    @Query("SELECT s FROM Sensor s JOIN FETCH s.parcela")
+    List<Sensor> findAllConParcela();
 }
