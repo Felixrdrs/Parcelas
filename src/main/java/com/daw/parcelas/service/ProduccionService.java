@@ -24,4 +24,6 @@ public interface ProduccionService {
     Produccion guardar(Produccion produccion);
 
     void eliminar(Long id);
+
+    List<Produccion> buscarPorParcela(Long parcelaId);
 }

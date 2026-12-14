@@ -10,6 +10,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -25,9 +26,11 @@ public class Sensor {
     private Long id;
 
     @NotBlank(message = "El nombre no puede estar vacío")
+    @Column(nullable = false)
     private String name;
 
     @NotBlank(message = "El modelo no puede estar vacío")
+    @Column(nullable = false)
     private String model;
 
     @NotNull(message = "El tipo de sensor es obligatorio")
@@ -49,9 +52,25 @@ public class Sensor {
     @NotNull(message = "La longitud es obligatoria")
     private Double longitud;
 
+    @NotNull(message = "{sensor.parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
+
     @CreationTimestamp
     private LocalDateTime creadoEn;
 
     @UpdateTimestamp
     private LocalDateTime actualizadoEn;
+    @NotBlank(message = "El código es obligatorio")
+    @Column(nullable = false, unique = true)
+    private String codigo;
+
+    @NotNull(message = "La fecha de instalación es obligatoria")
+    @Column(nullable = false)
+    private LocalDate fechaInstalacion;
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo != null ? codigo.trim().toUpperCase() : null;
+    }
 }

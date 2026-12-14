@@ -18,12 +18,13 @@ public class Parcela {
     private Long id;
 
     @NotBlank(message = "{parcela.nombre.obligatorio}")
-    @Size(max = 60, message = "{parcela.nombre.longitud}")
+    @Size(max = 60, message = " {parcela.nombre.longitud}")
+    @Column(nullable = false, length = 60)
     private String nombre;
 
     @NotBlank(message = "{parcela.ubicacion.obligatoria}")
     @Size(max = 80, message = "{parcela.ubicacion.longitud}")
-    @Column(name = "ubicacion", nullable = false)
+    @Column(name = "ubicacion", nullable = false, length = 80)
     private String ubicacion;
 
     @NotNull(message = "{parcela.superficie.obligatoria}")

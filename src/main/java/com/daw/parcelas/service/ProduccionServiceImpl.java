@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@Transactional
+@Transactional(readOnly = true)
 public class ProduccionServiceImpl implements ProduccionService {
 
     private final ProduccionRepository produccionRepository;
@@ -22,13 +22,11 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Produccion> getAllProducciones() {
-        return produccionRepository.findAll();
+        return produccionRepository.findAllConParcela();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Produccion getProduccionById(Long id) {
         return produccionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
@@ -36,19 +34,20 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
+    @Transactional
     public void saveProduccion(Produccion produccion) {
         produccionRepository.save(produccion);
     }
 
     @Override
+    @Transactional
     public void deleteProduccionById(Long id) {
         produccionRepository.deleteById(id);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Produccion> buscarTodas(Producto producto, Calidad calidad) {
-        List<Produccion> todas = produccionRepository.findAll();
+        List<Produccion> todas = produccionRepository.findAllConParcela();
         return todas.stream()
                 .filter(p -> producto == null || p.getProducto() == producto)
                 .filter(p -> calidad == null || p.getCalidad() == calidad)
@@ -56,18 +55,24 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Optional<Produccion> buscarPorId(Long id) {
         return produccionRepository.findById(id);
     }
 
     @Override
+    @Transactional
     public Produccion guardar(Produccion produccion) {
         return produccionRepository.save(produccion);
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         produccionRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Produccion> buscarPorParcela(Long parcelaId) {
+        return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
     }
 }

@@ -48,6 +48,19 @@
 
                 <div class="row py-2 border-bottom">
                     <div class="col-sm-4 fw-semibold text-body-secondary">
+                        Parcela
+                    </div>
+                    <div class="col-sm-8">
+                        <a th:if="${produccion.parcela != null}"
+                           th:href="@{/parcelas/{id}(id=${produccion.parcela.id})}"
+                           th:text="${produccion.parcela.nombre}"
+                           class="text-decoration-none">Los Llanos</a>
+                        <span th:if="${produccion.parcela == null}" class="text-muted">Sin asignar</span>
+                    </div>
+                </div>
+
+                <div class="row py-2 border-bottom">
+                    <div class="col-sm-4 fw-semibold text-body-secondary">
                         Fecha de recolección
                     </div>
                     <div class="col-sm-8"
@@ -67,9 +80,9 @@
                 </div>
 
                 <div class="row pt-2">
-                   <div class="col-sm-4 fw-semibold text-body-secondary">
+                    <div class="col-sm-4 fw-semibold text-body-secondary">
                         Calidad
-                   </div>
+                    </div>
                     <div class="col-sm-8"
                          th:text="${produccion.calidad.etiqueta}">
                         Extra

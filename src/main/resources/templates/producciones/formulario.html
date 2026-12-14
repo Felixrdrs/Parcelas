@@ -80,6 +80,34 @@
                             </div>
                         </div>
 
+                        <!-- Parcela -->
+                        <div class="col-md-6">
+                            <label for="parcela"
+                                   class="form-label fw-semibold">
+                                Parcela
+                            </label>
+
+                            <select id="parcela"
+                                    name="parcela"
+                                    class="form-select"
+                                    required
+                                    th:classappend="${#fields.hasErrors('parcela')} ? 'is-invalid'">
+                                <option value="">— Selecciona —</option>
+                                <option th:each="p : ${parcelas}"
+                                        th:value="${p.id}"
+                                        th:text="${p.nombre}"
+                                        th:selected="${produccion.parcela != null and produccion.parcela.id == p.id}">
+                                    Los Llanos
+                                </option>
+                            </select>
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('parcela')}"
+                                 th:errors="*{parcela}">
+                                Error de parcela
+                            </div>
+                        </div>
+
                         <!-- 2. Cantidad -->
                         <div class="col-md-6">
                             <label for="cantidadKg"

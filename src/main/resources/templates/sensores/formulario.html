@@ -54,6 +54,73 @@
 
                     <div class="row g-3">
                         <div class="col-md-6">
+                            <label for="codigo"
+                                   class="form-label fw-semibold">
+                                Código
+                            </label>
+
+                            <input type="text" id="codigo"
+                                   th:field="*{codigo}"
+                                   class="form-control text-uppercase"
+                                   th:errorclass="is-invalid"
+                                   required maxlength="30"
+                                   placeholder="Ej. SEN-HUM-01">
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('codigo')}"
+                                 th:errors="*{codigo}">
+                                Error
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="fechaInstalacion"
+                                   class="form-label fw-semibold">
+                                Fecha de instalación
+                            </label>
+
+                            <input type="date" id="fechaInstalacion"
+                                   th:field="*{fechaInstalacion}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   required>
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('fechaInstalacion')}"
+                                 th:errors="*{fechaInstalacion}">
+                                Error
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="parcela"
+                                   class="form-label fw-semibold">
+                                Parcela
+                            </label>
+
+                            <select id="parcela"
+                                    name="parcela"
+                                    class="form-select"
+                                    required
+                                    th:classappend="${#fields.hasErrors('parcela')} ? 'is-invalid'">
+                                <option value="">-- Selecciona --</option>
+
+                                <option th:each="p : ${parcelas}"
+                                        th:value="${p.id}"
+                                        th:text="${p.nombre}"
+                                        th:selected="${sensor.parcela != null and sensor.parcela.id == p.id}">
+                                    Parcela
+                                </option>
+                            </select>
+
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('parcela')}"
+                                 th:errors="*{parcela}">
+                                Error
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
                             <label for="name"
                                    class="form-label fw-semibold">
                                 Nombre

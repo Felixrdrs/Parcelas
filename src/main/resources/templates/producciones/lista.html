@@ -16,7 +16,7 @@
 
     <!-- Filtros combinables -->
     <form th:action="@{/producciones}" method="get" class="row g-3 mb-4 bg-body-tertiary p-3 rounded border">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <label for="filtroProducto" class="form-label">Producto</label>
             <select id="filtroProducto" name="producto" class="form-select">
                 <option value="">Todos los productos</option>
@@ -26,7 +26,7 @@
                         th:selected="${prod == productoSeleccionado}">Producto</option>
             </select>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <label for="filtroCalidad" class="form-label">Calidad</label>
             <select id="filtroCalidad" name="calidad" class="form-select">
                 <option value="">Todas las calidades</option>
@@ -36,7 +36,17 @@
                         th:selected="${cal == calidadSeleccionada}">Calidad</option>
             </select>
         </div>
-        <div class="col-md-4 d-flex align-items-end gap-2">
+        <div class="col-md-3">
+            <label for="filtroParcela" class="form-label">Parcela</label>
+            <select id="filtroParcela" name="parcela" class="form-select">
+                <option value="">Todas las parcelas</option>
+                <option th:each="p : ${parcelas}"
+                        th:value="${p.id}"
+                        th:text="${p.nombre}"
+                        th:selected="${p.id == parcelaSeleccionada}">Parcela</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end gap-2">
             <button type="submit" class="btn btn-secondary">Filtrar</button>
             <a th:href="@{/producciones}" class="btn btn-outline-secondary">Limpiar</a>
         </div>
@@ -50,6 +60,7 @@
                 <th>#</th>
                 <th>Fecha</th>
                 <th>Producto</th>
+                <th>Parcela</th>
                 <th class="text-end">Cantidad</th>
                 <th>Calidad</th>
                 <th class="text-end">Acciones</th>
@@ -63,6 +74,13 @@
                     <a th:href="@{/producciones/{id}(id=${partida.id})}"
                        th:text="${partida.producto.etiqueta}"
                        class="fw-semibold text-decoration-none">Aceituna</a>
+                </td>
+                <td>
+                    <a th:if="${partida.parcela != null}"
+                       th:href="@{/parcelas/{id}(id=${partida.parcela.id})}"
+                       th:text="${partida.parcela.nombre}"
+                       class="text-decoration-none">Los Llanos</a>
+                    <span th:if="${partida.parcela == null}" class="text-muted">—</span>
                 </td>
                 <td class="text-end"
                     th:text="${#numbers.formatDecimal(partida.cantidadKg, 1, 'POINT', 1, 'COMMA') + ' kg'}">
@@ -87,14 +105,14 @@
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(partidas)}">
-                <td colspan="6" class="text-center py-4 text-muted">
+                <td colspan="7" class="text-center py-4 text-muted">
                     No hay partidas que coincidan con el filtro seleccionado.
                 </td>
             </tr>
             </tbody>
             <tfoot class="fw-bold">
             <tr>
-                <td colspan="3">
+                <td colspan="4">
                     Partidas mostradas: <span th:text="${totalPartidas}">0</span>
                 </td>
                 <td class="text-end"

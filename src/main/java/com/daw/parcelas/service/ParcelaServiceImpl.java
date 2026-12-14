@@ -1,26 +1,33 @@
 package com.daw.parcelas.service;
 
-
 import com.daw.parcelas.excepcion.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
+import com.daw.parcelas.repository.ProduccionRepository;
+import com.daw.parcelas.repository.SensorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ParcelaServiceImpl implements ParcelaService {
 
     private final ParcelaRepository parcelaRepository;
+    private final SensorRepository sensorRepository;
+    private final ProduccionRepository produccionRepository;
 
-    public ParcelaServiceImpl(ParcelaRepository parcelaRepository) {
+    public ParcelaServiceImpl(ParcelaRepository parcelaRepository, SensorRepository sensorRepository, ProduccionRepository produccionRepository) {
         this.parcelaRepository = parcelaRepository;
+        this.sensorRepository = sensorRepository;
+        this.produccionRepository = produccionRepository;
     }
 
     @Override
     public List<Parcela> getAllParcels() {
-        return parcelaRepository.findAll();
+        return parcelaRepository.findAllByOrderByNombreAsc();
     }
 
     @Override
@@ -62,6 +69,7 @@ public class ParcelaServiceImpl implements ParcelaService {
                         new RecursoNoEncontradoException(
                                 "Parcela con id " + id + " no encontrada"));
     }
+
     @Override
     public List<Parcela> buscar(String texto, TipoCultivo cultivo) {
         String filtro = texto == null
@@ -88,13 +96,21 @@ public class ParcelaServiceImpl implements ParcelaService {
     }
 
     @Override
+    @Transactional
     public Parcela guardar(Parcela parcela) {
         return parcelaRepository.save(parcela);
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
-        Parcela existente = getParcelById(id);
-        parcelaRepository.delete(existente);
+        Parcela parcela = getParcelById(id);
+        long sensores = sensorRepository.countByParcelaId(id);
+        long producciones = produccionRepository.countByParcelaId(id);
+        if (sensores > 0 || producciones > 0) {
+            throw new IllegalStateException(("No se puede eliminar «%s»: tiene %d sensor(es) y %d producción(es) asociados")
+                    .formatted(parcela.getNombre(), sensores, producciones));
+        }
+        parcelaRepository.delete(parcela);
     }
 }
