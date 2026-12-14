@@ -23,7 +23,7 @@ public class ProduccionServiceImpl implements ProduccionService {
 
     @Override
     public List<Produccion> getAllProducciones() {
-        return produccionRepository.findAll();
+        return produccionRepository.findAllConParcela();
     }
 
     @Override
@@ -47,7 +47,7 @@ public class ProduccionServiceImpl implements ProduccionService {
 
     @Override
     public List<Produccion> buscarTodas(Producto producto, Calidad calidad) {
-        List<Produccion> todas = produccionRepository.findAll();
+        List<Produccion> todas = produccionRepository.findAllConParcela();
         return todas.stream()
                 .filter(p -> producto == null || p.getProducto() == producto)
                 .filter(p -> calidad == null || p.getCalidad() == calidad)

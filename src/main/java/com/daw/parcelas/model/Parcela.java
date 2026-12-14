@@ -18,7 +18,7 @@ public class Parcela {
     private Long id;
 
     @NotBlank(message = "{parcela.nombre.obligatorio}")
-    @Size(max = 60, message = "{parcela.nombre.longitud}")
+    @Size(max = 60, message = " {parcela.nombre.longitud}")
     @Column(nullable = false, length = 60)
     private String nombre;
 

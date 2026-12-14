@@ -15,4 +15,7 @@ public interface ProduccionRepository extends JpaRepository<Produccion, Long> {
     List<Produccion> findTop5ByOrderByFechaRecoleccionDesc();
     List<Produccion> findByParcelaIdOrderByFechaRecoleccionDesc(Long parcelaId);
 
+    @Query("SELECT p FROM Produccion p JOIN FETCH p.parcela")
+    List<Produccion> findAllConParcela();
+
 }
