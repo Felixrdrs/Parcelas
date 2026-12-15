@@ -33,7 +33,13 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
     implementation 'org.springframework.boot:spring-boot-starter-validation:4.2.0-RC2'
+
+    // Seguridad + dialecto sec:* para Thymeleaf
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 }
+
+
 
 tasks.named('test') {
     useJUnitPlatform()

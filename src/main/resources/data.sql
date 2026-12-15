@@ -1,24 +1,34 @@
+DELETE FROM lecturas;
+DELETE FROM sensors;
+DELETE FROM produccion;
+DELETE FROM parcela;
+
+ALTER TABLE lecturas AUTO_INCREMENT = 1;
+ALTER TABLE sensors AUTO_INCREMENT = 1;
+ALTER TABLE produccion AUTO_INCREMENT = 1;
+ALTER TABLE parcela AUTO_INCREMENT = 1;
+
 INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo) VALUES
-                                ('El Puntal', 'Cuevas del Almanzora', 12.50, 'OLIVAR'),
-                                ('Los Llanos', 'Vera', 8.20, 'CITRICOS'),
-                                ('La Rambla', 'Huércal-Overa', 15.00, 'ALMENDRO'),
-                                ('Las Vegas', 'Pulpí', 6.40, 'TOMATES'),
-                                ('El Cabezo', 'Garrucha', 9.75, 'PISTACHO'),
-                                ('La Ballabona', 'Antas', 4.10, 'VINEDO');
+                                                                      ('El Puntal', 'Cuevas del Almanzora', 12.50, 'OLIVAR'),
+                                                                      ('Los Llanos', 'Vera', 8.20, 'CITRICOS'),
+                                                                      ('La Rambla', 'Huércal-Overa', 15.00, 'ALMENDRO'),
+                                                                      ('Las Vegas', 'Pulpí', 6.40, 'TOMATES'),
+                                                                      ('El Cabezo', 'Garrucha', 9.75, 'PISTACHO'),
+                                                                      ('La Ballabona', 'Antas', 4.10, 'VINEDO');
 
 INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id) VALUES
-                                ('ACEITUNA', 18500.0, '2025-11-18', 'EXTRA', 1),
-                                ('NARANJA', 14200.0, '2026-02-10', 'PRIMERA', 2),
-                                ('ALMENDRA', 5300.0, '2025-09-22', 'EXTRA', 3),
-                                ('TOMATE', 22400.0, '2026-05-14', 'PRIMERA', 4),
-                                ('PISTACHO', 3100.0, '2025-09-05', 'EXTRA', 5),
-                                ('UVA', 9400.0, '2026-09-12', 'EXTRA', 6);
+                                                                                           ('ACEITUNA', 18500.0, '2025-11-18', 'EXTRA', 1),
+                                                                                           ('NARANJA', 14200.0, '2026-02-10', 'PRIMERA', 2),
+                                                                                           ('ALMENDRA', 5300.0, '2025-09-22', 'EXTRA', 3),
+                                                                                           ('TOMATE', 22400.0, '2026-05-14', 'PRIMERA', 4),
+                                                                                           ('PISTACHO', 3100.0, '2025-09-05', 'EXTRA', 5),
+                                                                                           ('UVA', 9400.0, '2026-09-12', 'EXTRA', 6);
 
-INSERT INTO sensors (name, model, tipo_sensor, unidad_medida, estado, latitud, longitud, parcela_id, creado_en, actualizado_en) VALUES
-                                ('Sensor Temp Norte', 'TH-200', 'TEMPERATURA', '°C', 'ACTIVO', 37.245100, -1.784200, 1, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
-                                ('Sensor Temp Viñedo', 'TH-200', 'TEMPERATURA', '°C', 'ACTIVO', 37.248900, -1.791500, 6, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
-                                ('Sensor Humedad Norte', 'HS-450', 'HUMEDAD', '%', 'ACTIVO', 37.245500, -1.784800, 1, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
-                                ('Sensor Humedad Viñedo', 'HS-450', 'HUMEDAD', '%', 'ACTIVO', 37.249200, -1.791800, 6, '2026-10-01 00:00:00', '2026-10-01 00:00:00');
+INSERT INTO sensors (codigo, name, model, tipo_sensor, unidad_medida, estado, fecha_instalacion, latitud, longitud, parcela_id, creado_en, actualizado_en) VALUES
+                                                                                                                                                               ('SEN-TEMP-01', 'Sensor Temp Norte', 'TH-200', 'TEMPERATURA', '°C', 'ACTIVO', '2026-10-01', 37.245100, -1.784200, 1, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
+                                                                                                                                                               ('SEN-TEMP-02', 'Sensor Temp Viñedo', 'TH-200', 'TEMPERATURA', '°C', 'ACTIVO', '2026-10-01', 37.248900, -1.791500, 6, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
+                                                                                                                                                               ('SEN-HUM-01', 'Sensor Humedad Norte', 'HS-450', 'HUMEDAD', '%', 'ACTIVO', '2026-10-01', 37.245500, -1.784800, 1, '2026-10-01 00:00:00', '2026-10-01 00:00:00'),
+                                                                                                                                                               ('SEN-HUM-02', 'Sensor Humedad Viñedo', 'HS-450', 'HUMEDAD', '%', 'ACTIVO', '2026-10-01', 37.249200, -1.791800, 6, '2026-10-01 00:00:00', '2026-10-01 00:00:00');
 
 INSERT INTO lecturas (sensor_id, fecha_hora, valor)
 SELECT

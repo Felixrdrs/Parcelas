@@ -7,13 +7,18 @@ spring:
     username: "${SPRING_DATASOURCE_USERNAME:usuario}"
     password: "${SPRING_DATASOURCE_PASSWORD:usuario}"
 
+  sql:
+    init:
+      mode: always
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+    defer-datasource-initialization: true
 
 
 logging:
