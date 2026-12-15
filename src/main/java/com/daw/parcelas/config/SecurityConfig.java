@@ -26,7 +26,7 @@ public class SecurityConfig {
                 // 1. Autorización por URL: la primera regla que encaja gana, por eso lo general va al final
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/registro", "/acceso-denegado", "/error").permitAll()
-                        .requestMatchers("/css/**", "/img/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/img/**", "/favicon.ico").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
@@ -35,7 +35,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")                       // GET: muestra el formulario
                         .loginProcessingUrl("/login")              // POST: lo procesa Spring Security, no un controlador
-                        .defaultSuccessUrl("/", false)  // si venía de una URL protegida, vuelve a ella
+                        .defaultSuccessUrl("/", false)             // si venía de una URL protegida, vuelve a ella
                         .failureUrl("/login?error")
                         .permitAll()
                 )
@@ -53,6 +53,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
     /** BCrypt: hash lento y con sal aleatoria. Nunca guardar la contraseña en claro ni con MD5/SHA. */
     @Bean
