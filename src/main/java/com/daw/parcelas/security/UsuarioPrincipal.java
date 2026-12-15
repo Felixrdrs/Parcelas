@@ -13,7 +13,7 @@ import java.util.List;
  * Lo que Spring Security guarda en el SecurityContext (y, por tanto, en la sesión HTTP)
  * cuando el usuario se autentica.
  *
- * Usamos una clase propia en lugar de org.springframework.security.core.userdetails.User
+ * Usamos una clase propia en lugar de org.springframework.security.core    .userdetails.User
  * para llevar también el id y el nombre del usuario:
  *  - el id permite filtrar "mis inmersiones" sin volver a buscar al usuario por username;
  *  - el nombre se muestra en la cabecera de todas las páginas con sec:authentication.

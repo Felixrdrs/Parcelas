@@ -7,10 +7,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Usuario que inicia sesión en la aplicación. Cada usuario tiene su propio
- * cuaderno de inmersiones (relación 1:N).
- */
 @Entity
 @Table(name = "usuarios")
 @NoArgsConstructor
@@ -39,13 +35,10 @@ public class Usuario {
     @Column(nullable = false)
     private LocalDateTime fechaAlta = LocalDateTime.now();
 
-
     public Usuario(String username, String password, String nombre, Rol rol) {
         this.username = username;
         this.password = password;
         this.nombre = nombre;
         this.rol = rol;
     }
-
-
 }

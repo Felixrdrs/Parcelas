@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'registro', ~{::contenido})}">
+<head>
+    <title>Registro - AgroTech</title>
+</head>
+<body>
+<section th:fragment="contenido" class="row justify-content-center my-4">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3 text-center">Nuevo usuario</h1>
+
+                <form th:action="@{/registro}" th:object="${registro}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nombre de usuario</label>
+                        <input type="text"
+                               th:field="*{username}"
+                               autocomplete="username"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">
+                            Error
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text"
+                               th:field="*{nombre}"
+                               autocomplete="name"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">
+                            Error
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <!-- th:field en un password NO repinta el valor -->
+                        <input type="password"
+                               th:field="*{password}"
+                               autocomplete="new-password"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">
+                            Error
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirmacion" class="form-label">Repite la contraseña</label>
+                        <input type="password"
+                               th:field="*{confirmacion}"
+                               autocomplete="new-password"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('confirmacion')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('confirmacion')}" th:errors="*{confirmacion}">
+                            Error
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-person-plus me-1"></i>Crear cuenta
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-center text-body-secondary small mt-3 mb-0">
+                    ¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

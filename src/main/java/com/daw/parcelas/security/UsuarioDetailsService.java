@@ -16,11 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
  * la contraseña tecleada con el hash guardado. Nosotros nunca comparamos contraseñas.
  */
 @Service
-public class UsuarioDetailService implements UserDetailsService {
-
+public class UsuarioDetailsService implements UserDetailsService {
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioDetailService(UsuarioRepository usuarioRepository) {
+    public UsuarioDetailsService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
 
